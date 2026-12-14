@@ -1,0 +1,13 @@
+services:
+  finance:
+    build: .
+    container_name: finance-app
+    restart: unless-stopped
+    # Node fica só em localhost — quem fala com a internet é o Nginx (ver deploy/nginx.conf.example)
+    ports:
+      - "127.0.0.1:3010:3000"
+    volumes:
+      - ./data/db.json:/app/db.json
+    environment:
+      - NODE_ENV=production
+      # - GEMINI_API_KEY=coloque_aqui_se_for_usar_o_conselho_de_ia
